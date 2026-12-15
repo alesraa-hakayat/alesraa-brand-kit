@@ -24,6 +24,7 @@ SS=$(j .cards.subscribe.start_s); SD=$(j .cards.subscribe.duration_s)
 AMP=$(j .float.amplitude_px); PER=$(j .float.period_s)
 LE=$(python3 -c "print($LS + $LD)")
 SE=$(python3 -c "print($SS + $SD)")
+PRESET="${PRESET:-medium}"
 
 ffmpeg -hide_banner -y -i "$IN" \
   -loop 1 -i "$BUILD/like.png" \
@@ -38,4 +39,4 @@ ffmpeg -hide_banner -y -i "$IN" \
 [2:v]scale=$SW:-1[sub];\
 [b2][sub]overlay=x=$SX:y='$SY+$AMP*sin(2*PI*(t-$SS)/$PER)':enable='between(t,$SS,$SE)'[v]" \
   -map "[v]" -map 0:a? -shortest \
-  -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium -c:a copy "$OUT"
+  -c:v libx264 -pix_fmt yuv420p -crf 18 -preset "$PRESET" -c:a copy "$OUT"
