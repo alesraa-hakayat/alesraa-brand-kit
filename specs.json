@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name_ar": "الإسراء حكايات ووثائقيات",
+    "account": "alesraa-hakayat",
+    "repo": "alesraa-hakayat/alesraa-brand-kit",
+    "updated": "2026-12-15"
+  },
+  "frame": { "width": 1080, "height": 1920, "fps": 30 },
+  "logo": {
+    "asset": "assets/logo-esraa.png",
+    "anchor": "top-right",
+    "x": 888,
+    "y": 35,
+    "width": 167,
+    "height": 167,
+    "float": false,
+    "note": "ثابت في نفس المكان في كل فيديو، مبيطفوش ومبيتحركش"
+  },
+  "cards": {
+    "like": {
+      "asset": "assets/like-card.jpg",
+      "width": 900,
+      "height": 450,
+      "x": 60,
+      "y": 825,
+      "start_s": 1.5,
+      "duration_s": 3.0
+    },
+    "subscribe": {
+      "asset": "assets/subscribe-card.jpg",
+      "width": 900,
+      "height": 300,
+      "x": 60,
+      "y": 930,
+      "start_s": 4.5,
+      "duration_s": 3.0
+    },
+    "order": ["like", "subscribe"],
+    "rule": "واحد في المرة، على الشمال، Like الأول وبعده Subscribe على طول"
+  },
+  "float": {
+    "amplitude_px": 5,
+    "period_s": 3.0,
+    "easing": "ease-in-out",
+    "phase": "starts at 0 when the card appears",
+    "applies_to": ["like", "subscribe"]
+  },
+  "captions": {
+    "colours": ["#F1B84F", "#FFFFFF", "#F3A161"],
+    "colour_names": ["gold", "white", "orange"],
+    "cycle_by": "block index",
+    "own_block": ["اسمع القصة دي"],
+    "rule": "الجملة كاملة ثابتة من أول كلمة لآخرها، من غير هايلايت كلمة بكلمة؛ لو طويلة تتقسم عند الفاصلة وبحد أقصى سطرين؛ خط واحد بنفس المقاس لكل الحلقة"
+  }
+}
